@@ -101,7 +101,7 @@
 
 <div class="status-bar"><div class="container status-bar-inner">
   <span class="status-pill live"><strong>EES</strong>&nbsp;Opérationnel depuis le 12 octobre 2025</span>
-  <span class="status-pill soon"><strong>ETIAS</strong>&nbsp;Lancement Q4 2026 · 7 €</span>
+  <span class="status-pill soon"><strong>ETIAS</strong>&nbsp;Lancement visé en 2027 · 20 €</span>
   <span class="status-pill fees"><strong>Visa C</strong>&nbsp;90 € depuis le 11 juin 2026</span>
 </div></div>
 
@@ -173,15 +173,16 @@
       <div class="calc">
         <div class="calc-header">
           <h3 class="mt-0">Estimer mes frais</h3>
-          <p>Calcul indicatif basé sur les barèmes officiels au 4 mai 2026.</p>
+          <p>Calcul indicatif. Les demandes d’ETIAS ne sont pas encore ouvertes ; l’estimation ETIAS ne tient compte que des exemptions liées à l’âge.</p>
         </div>
 
         <div class="calc-grid">
           <div class="calc-field">
             <label for="calc-age">Âge du demandeur</label>
             <select id="calc-age" data-calc>
-              <option value="adult">Adulte (≥ 18 ans)</option>
-              <option value="senior">Senior (≥ 70 ans)</option>
+              <option value="adult">Adulte (18 à 70 ans)</option>
+              <option value="teen">Adolescent (13 à 17 ans)</option>
+              <option value="senior">Senior (plus de 70 ans)</option>
               <option value="child">Enfant 6 – 12 ans</option>
               <option value="under6">Moins de 6 ans</option>
             </select>
@@ -192,7 +193,7 @@
               <option value="C">Visa C — Court séjour</option>
               <option value="D">Visa D — Long séjour</option>
               <option value="A">Visa A — Transit aéroportuaire</option>
-              <option value="ETIAS">ETIAS — Sans visa</option>
+              <option value="ETIAS">ETIAS — Après le lancement</option>
             </select>
           </div>
           <div class="calc-field">
@@ -332,14 +333,14 @@
         Schengen</em> » qui mentionne explicitement la couverture des 29 pays.
       </p>
 
-      <h2 id="etias">Frais ETIAS (à partir de fin 2026)</h2>
+      <h2 id="etias">Frais ETIAS (après le lancement)</h2>
 
       <table class="data-table">
         <thead><tr><th>Profil</th><th class="num">Frais ETIAS</th></tr></thead>
         <tbody>
-          <tr><td>Adulte 18 - 69 ans</td><td class="num">7 €</td></tr>
+          <tr><td>Adulte de 18 à 70 ans</td><td class="num">20 €</td></tr>
           <tr><td>Mineur (&lt; 18)</td><td class="num">0 €</td></tr>
-          <tr><td>Senior (≥ 70)</td><td class="num">0 €</td></tr>
+          <tr><td>Senior (plus de 70 ans)</td><td class="num">0 €</td></tr>
           <tr><td>Famille de citoyen UE / EEE / CH</td><td class="num">0 €</td></tr>
         </tbody>
       </table>
@@ -439,7 +440,7 @@
   // Calculator logic
   (function(){
     const FEES = {
-      consular: { adult: { C:90, D:99, A:90, ETIAS:7 }, child: { C:45, D:75, A:45, ETIAS:0 }, under6: { C:0, D:75, A:0, ETIAS:0 }, senior: { C:90, D:99, A:90, ETIAS:0 } },
+      consular: { adult: { C:90, D:99, A:90, ETIAS:20 }, child: { C:45, D:75, A:45, ETIAS:0 }, under6: { C:0, D:75, A:0, ETIAS:0 }, senior: { C:90, D:99, A:90, ETIAS:0 } },
       provider: { none:0, vfs:40, tls:38, bls:35 },
       insurance:{ yes:35, standalone:0, premium:80 },
       extras:   { C:15, D:30, A:15, ETIAS:0 } // photos + miscellaneous
@@ -458,7 +459,7 @@
 
       let consular = (FEES.consular[age] || FEES.consular.adult)[type] || 0;
       if (acc && (type === 'C' || type === 'A')) consular = age === 'under6' ? 0 : accFee;
-      if (type === 'ETIAS' && (age === 'under6' || age === 'senior' || age === 'child')) consular = 0;
+      if (type === 'ETIAS' && age !== 'adult') consular = 0;
 
       const provider = type === 'ETIAS' ? 0 : (FEES.provider[prov] || 0);
       const insurance = (type === 'D' || type === 'C' || type === 'A') ? (FEES.insurance[ins] || 0) : 0;

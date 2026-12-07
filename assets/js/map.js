@@ -198,7 +198,7 @@
         rows.push(['Durée maximale', '≤ 90 jours sur toute période de 180 jours']);
         rows.push(['Visa requis', 'Non, exempté']);
         rows.push(['Frais', '0 €']);
-        if (data.etias) rows.push(['ETIAS (dès Q4 2026)', `Autorisation en ligne — ${fees.etias?.value || 7} €, valable 3 ans`]);
+        if (data.etias) rows.push(['ETIAS (demandes non ouvertes)', `Après le lancement — ${fees.etias?.value ?? 20} € au tarif standard`]);
         rows.push(['EES (en vigueur)', 'Enregistrement biométrique aux frontières Schengen']);
       } else if (cat === 'visa-c') {
         rows.push(['Type de visa', 'Visa Schengen C (court séjour)']);

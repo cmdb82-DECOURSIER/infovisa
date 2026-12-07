@@ -83,9 +83,9 @@ Peak season (summer): Allow 30 days
 
 **Apply to the right embassy:** Applying to the wrong country's embassy is an immediate rejection.
 
-## ETIAS: Coming in 2025
+## ETIAS: status and fee
 
-The EU is implementing ETIAS (European Travel Information and Authorization System) — similar to the US ESTA. Visa-exempt nationalities will need to apply online for €7 before traveling. Check the latest status as the launch date has been delayed multiple times.
+ETIAS is not yet operational and applications are not open. The EU is working towards a launch in 2027, subject to the necessary conditions being met. The EU will announce the exact date. The standard application fee is €20, subject to applicable exemptions. [Official EU portal](https://travel-europe.europa.eu/etias).
 
 ---
 
