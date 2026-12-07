@@ -202,11 +202,11 @@ fs.writeFileSync('out/assets/live/assets/local-countries.json',JSON.stringify(wc
 
 const {content: SEO, routes: seoRoutes, privacyPages}=require('./seo.js');
 const guideLinks={
-fr:[['Types de visa Schengen','/fr/types-de-visa.html'],['Pays Schengen','/fr/pays-schengen.html'],['ETIAS 2026','/fr/etias.html'],['Frais et coûts','/fr/frais-et-couts.html'],['FAQ visa','/fr/faq.html']]
-,en:[['Schengen visa types','/en/visa-types.html'],['Schengen countries','/en/schengen-countries.html'],['ETIAS 2026','/en/etias.html'],['Fees and costs','/en/fees-and-costs.html'],['Visa FAQ','/en/faq.html']]
-,de:[['Schengen-Visumarten','/de/visa-arten.html'],['Schengen-Länder','/de/schengen-laender.html'],['ETIAS 2026','/de/etias.html'],['Gebühren und Kosten','/de/gebuehren-und-kosten.html'],['Visum-FAQ','/de/faq.html']]
-,es:[['Tipos de visado Schengen','/es/tipos-de-visado.html'],['Países Schengen','/es/paises-schengen.html'],['ETIAS 2026','/es/etias.html'],['Tasas y costes','/es/tasas-y-costes.html'],['FAQ visado','/es/faq.html']]
-,pt:[['Tipos de visto Schengen','/pt/tipos-de-visto.html'],['Países Schengen','/pt/paises-schengen.html'],['ETIAS 2026','/pt/etias.html'],['Taxas e custos','/pt/taxas-e-custos.html'],['FAQ visto','/pt/faq.html']]
+fr:[['Types de visa Schengen','/fr/types-de-visa.html'],['Pays Schengen','/fr/pays-schengen.html'],['ETIAS','/fr/etias.html'],['Frais et coûts','/fr/frais-et-couts.html'],['FAQ visa','/fr/faq.html']]
+,en:[['Schengen visa types','/en/visa-types.html'],['Schengen countries','/en/schengen-countries.html'],['ETIAS','/en/etias.html'],['Fees and costs','/en/fees-and-costs.html'],['Visa FAQ','/en/faq.html']]
+,de:[['Schengen-Visumarten','/de/visa-arten.html'],['Schengen-Länder','/de/schengen-laender.html'],['ETIAS','/de/etias.html'],['Gebühren und Kosten','/de/gebuehren-und-kosten.html'],['Visum-FAQ','/de/faq.html']]
+,es:[['Tipos de visado Schengen','/es/tipos-de-visado.html'],['Países Schengen','/es/paises-schengen.html'],['ETIAS','/es/etias.html'],['Tasas y costes','/es/tasas-y-costes.html'],['FAQ visado','/es/faq.html']]
+,pt:[['Tipos de visto Schengen','/pt/tipos-de-visto.html'],['Países Schengen','/pt/paises-schengen.html'],['ETIAS','/pt/etias.html'],['Taxas e custos','/pt/taxas-e-custos.html'],['FAQ visto','/pt/faq.html']]
 };
 
 for (const lang of LANGS) {

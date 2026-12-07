@@ -225,7 +225,7 @@ const VISA_DATA = {
 // Couleurs et libellés par catégorie
 const VISA_CATEGORIES = {
   'schengen': { color:'#0A2540', label:'Espace Schengen', desc:'État membre — circulation libre' },
-  'exempt':   { color:'#16A34A', label:'Sans visa',       desc:'Court séjour ≤ 90 j sans visa (ETIAS dès Q4 2026)' },
+  'exempt':   { color:'#16A34A', label:'Sans visa',       desc:'Court séjour ≤ 90 j sans visa (ETIAS après le lancement)' },
   'visa-c':   { color:'#F59E0B', label:'Visa Schengen C', desc:'Visa court séjour requis avant départ' },
   'special':  { color:'#DC2626', label:'Cas particulier', desc:'Restrictions, ATV ou démarches additionnelles' }
 };
@@ -235,7 +235,7 @@ const FEES_2026 = {
   cChild6_12:    { from:'2026-06-11', value:45, prev:40 },
   cChildUnder6:  { value:0 },
   dLong:         { value:99, range:'75–150' },
-  etias:         { value:7, from:'Q4 2026', exempt:'< 18 ans et ≥ 70 ans' },
+  etias:         { value:20, from:'Lancement visé en 2027', exempt:'Moins de 18 ans ou plus de 70 ans' },
   insurance:     { min:30000, currency:'EUR' }
 };
 
