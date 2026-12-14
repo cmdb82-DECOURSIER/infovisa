@@ -38,7 +38,7 @@ export function mountMapNews(open){
   items=getMapAlerts(payload,countries,{windowMinutes:payload?.windowMinutes===1440?1440:60});groups=new Map();
   for(const item of items)for(const iso of item.countryIsos){if(!groups.has(iso))groups.set(iso,[]);groups.get(iso).push(item);}
   const rank={breaking:0,live:1,recent:2};
-  const markers=[...groups].map(([iso,list])=>{list.sort((a,b)=>rank[a.kind]-rank[b.kind]||Date.parse(b.publishedAt)-Date.parse(a.publishedAt));const c=countries.find(c=>c.iso===iso),top=list[0];return {iso,kind:top.kind,label:(c?.name||iso)+' · '+t(top.kind)+' · '+top.source+' · '+date(top.publishedAt,lang)+' · '+top.title};});
+  const markers=[...groups].map(([iso,list])=>{list.sort((a,b)=>rank[a.kind]-rank[b.kind]||Date.parse(b.publishedAt)-Date.parse(a.publishedAt));const c=countries.find(c=>c.iso===iso),top=list[0];return {iso,kind:top.kind,headline:top.title,source:top.source,url:top.url,publishedAt:top.publishedAt,label:(c?.name||iso)+' · '+t(top.kind)+' · '+top.source+' · '+date(top.publishedAt,lang)+' · '+top.title};});
   document.dispatchEvent(new CustomEvent('infovisa:news-markers',{detail:markers}));carousel.update({items:items.filter(a=>Date.now()-Date.parse(a.publishedAt)<=3600000),countries,checkedAt:payload?.checkedAt,failed,loaded:!!payload});renderStatus();syncDialog();
  }
  function selectedItems(iso){return iso?groups.get(iso)||[]:items;}

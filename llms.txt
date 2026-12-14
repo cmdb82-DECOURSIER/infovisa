@@ -10,7 +10,7 @@
 - [Português](https://www.infovisa.lu/pt/live/)
 
 ## Sections
-- [World news](https://www.infovisa.lu/#world): recent publisher headlines on a country map, earthquake and natural-event layers. Country points do not identify the exact location of an incident.
+- [World news](https://www.infovisa.lu/#world) includes an interactive globe. Rotate it and click a location to check the weather there. Open country profiles and news alerts with links to their sources. Separate layers show wind, USGS earthquakes and natural events tracked by NASA. News markers identify the country associated with a headline. The exact location of an incident may differ.
 - [Local news](https://www.infovisa.lu/#local): country and city searches; optional location permission for nearby news.
 - [Weather](https://www.infovisa.lu/#weather): atmospheric maps and successive satellite images; timestamps and coverage depend on providers.
 - [Water sports and ocean](https://www.infovisa.lu/#marine): wind, waves, swell and available coastal webcams.

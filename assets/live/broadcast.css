@@ -1,0 +1,41 @@
+/* Keep these links in the opening view, clear of the globe controls on zoom. */
+.atlas-broadcast{
+  display:flex;align-items:center;gap:12px;max-width:100%;
+  margin-top:clamp(12px,2.1svh,24px);opacity:var(--intro,1);
+}
+.atlas .atlas-broadcast a{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:46px;padding:8px clamp(15px,1.4vw,25px);
+  color:var(--ink);font:530 clamp(15px,1.14vw,19px)/1.2 var(--sans);letter-spacing:-.012em;
+  background:color-mix(in srgb,var(--ink) 7%,transparent);
+  border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);
+  border-radius:30px;pointer-events:auto;
+}
+.atlas-broadcast .iv-icon{width:1.28em;height:1.28em;color:var(--gold)}
+.atlas-broadcast i{width:6px;height:6px;border-radius:50%;background:#ff6559;box-shadow:0 0 0 4px #ff65591a}
+.atlas .atlas-broadcast a:is(:hover,:focus-visible){
+  background:color-mix(in srgb,var(--gold) 12%,transparent);border-color:var(--gold)
+}
+.atlas.expanded .atlas-broadcast{display:none}
+.atlas.exploring .atlas-broadcast{visibility:hidden}
+#media-anchor .broadcast-notice{
+  display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap;justify-content:space-between;
+  margin-bottom:18px;padding:12px 16px;border-left:2px solid var(--gold);background:var(--panel);
+  color:var(--ink);font-size:15px;scroll-margin-block:16px
+}
+.broadcast-notice button{
+  color:var(--gold);background:none;border:0;padding:8px 0;font:inherit;font-weight:550;min-height:44px;
+  text-decoration:underline;text-underline-offset:4px
+}
+@media(min-width:1051px) and (max-height:840px){
+  .atlas:not(.expanded) .atlas-copy{padding-block:26px}
+  .atlas:not(.expanded) .atlas-search{margin-top:24px}
+  .atlas:not(.expanded) .atlas-shortcuts{margin-top:10px}
+}
+@media(max-width:900px){
+  .atlas-broadcast{gap:9px;margin-top:10px}
+  .atlas .atlas-broadcast a{gap:8px;min-height:44px;padding-inline:14px;font-size:14px}
+}
+@media(max-width:374px),(min-width:761px) and (max-width:820px) and (min-aspect-ratio:9/10){
+  .atlas .atlas-broadcast a{font-size:13px;gap:6px;padding-inline:9px}
+}

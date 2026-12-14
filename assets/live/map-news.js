@@ -1,6 +1,6 @@
-import {mountFlashNews} from './flash-news.js?v=ccf195ad2346';
-import {getMapAlerts} from './news-alerts.js?v=ccf195ad2346';
-import {esc,labels,date} from './portal-utils.js?v=ccf195ad2346';
+import {mountFlashNews} from './flash-news.js?v=05d4071a69d4';
+import {getMapAlerts} from './news-alerts.js?v=05d4071a69d4';
+import {esc,labels,date} from './portal-utils.js?v=05d4071a69d4';
 const rows={
  title:['Alertes info','News alerts','Nachrichtenmeldungen','Alertas de noticias','Alertas de notícias'],
  recent:['Publié dans les dernières 24 heures','Published in the last 24 hours','In den letzten 24 Stunden veröffentlicht','Publicado en las últimas 24 horas','Publicado nas últimas 24 horas'],
@@ -38,7 +38,7 @@ export function mountMapNews(open){
   items=getMapAlerts(payload,countries,{windowMinutes:payload?.windowMinutes===1440?1440:60});groups=new Map();
   for(const item of items)for(const iso of item.countryIsos){if(!groups.has(iso))groups.set(iso,[]);groups.get(iso).push(item);}
   const rank={breaking:0,live:1,recent:2};
-  const markers=[...groups].map(([iso,list])=>{list.sort((a,b)=>rank[a.kind]-rank[b.kind]||Date.parse(b.publishedAt)-Date.parse(a.publishedAt));const c=countries.find(c=>c.iso===iso),top=list[0];return {iso,kind:top.kind,label:(c?.name||iso)+' · '+t(top.kind)+' · '+top.source+' · '+date(top.publishedAt,lang)+' · '+top.title};});
+  const markers=[...groups].map(([iso,list])=>{list.sort((a,b)=>rank[a.kind]-rank[b.kind]||Date.parse(b.publishedAt)-Date.parse(a.publishedAt));const c=countries.find(c=>c.iso===iso),top=list[0];return {iso,kind:top.kind,headline:top.title,source:top.source,url:top.url,publishedAt:top.publishedAt,label:(c?.name||iso)+' · '+t(top.kind)+' · '+top.source+' · '+date(top.publishedAt,lang)+' · '+top.title};});
   document.dispatchEvent(new CustomEvent('infovisa:news-markers',{detail:markers}));carousel.update({items:items.filter(a=>Date.now()-Date.parse(a.publishedAt)<=3600000),countries,checkedAt:payload?.checkedAt,failed,loaded:!!payload});renderStatus();syncDialog();
  }
  function selectedItems(iso){return iso?groups.get(iso)||[]:items;}

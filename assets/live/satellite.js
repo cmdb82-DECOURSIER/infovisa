@@ -1,4 +1,4 @@
-import {labels} from './portal-utils.js?v=ccf195ad2346';
+import {labels} from './portal-utils.js?v=05d4071a69d4';
 // Public official players published for embedding by EUMETSAT Earth View.
 export const SATELLITE_STREAMS=[
  {key:'europe',video:'nigtvuOspmM',product:'Meteosat-12 · GeoColour',timing:'ten'},

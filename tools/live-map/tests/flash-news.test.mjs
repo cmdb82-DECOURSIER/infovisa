@@ -1,4 +1,5 @@
 import {test} from 'node:test';
+import landing from '../landing.cjs';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
 import fs from 'node:fs/promises';
@@ -26,14 +27,45 @@ test('carousel supports previous/next, keyboard navigation and reduced motion in
   const track=root.querySelector('.iv-flash-track'),left=root.querySelector('[data-flash-step="-1"]'),right=root.querySelector('[data-flash-step="1"]');Object.defineProperty(track,'clientWidth',{value:320});Object.defineProperty(track,'scrollWidth',{value:960});let moved;track.scrollBy=options=>moved=options;track.scrollTo=options=>moved=options;dom.window.matchMedia=()=>({matches:true});track.dispatchEvent(new dom.window.Event('scroll'));assert.equal(left.disabled,true);assert.equal(right.disabled,false);right.click();assert.equal(moved.behavior,'auto');assert.ok(moved.left>0);track.scrollLeft=640;track.dispatchEvent(new dom.window.Event('scroll'));assert.equal(left.disabled,false);assert.equal(right.disabled,true);left.click();assert.ok(moved.left<0);track.dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'Home',bubbles:true}));assert.equal(moved.left,0);track.dispatchEvent(new dom.window.KeyboardEvent('keydown',{key:'End',bubbles:true}));assert.equal(moved.left,960);
  }finally{api.destroy();dom.window.close();}}
 });
-test('world layout places latest news directly beneath a full-width map and country details open on demand',async()=>{
- const source=await fs.readFile(new URL('../template.html',import.meta.url),'utf8'),dom=new JSDOM(source),doc=dom.window.document;
- try{assert.equal(doc.querySelector('main').className,'world-main');assert.equal(doc.querySelector('main>aside'),null);assert.equal(doc.querySelector('.world-map-card').nextElementSibling.id,'map-news-carousel');assert.equal(doc.querySelector('#panel').closest('dialog').id,'country-dialog');assert.doesNotMatch(source,/function overview\(/);assert.match(source,/if\(!countryDialog.open\)countryDialog.showModal\(\)/);
-  const fn=source.slice(source.indexOf('function newsPinAppearance('),source.indexOf('function newsPinTransform(')),appearance=new Function(fn+';return newsPinAppearance;')();assert.ok(appearance('breaking').core>appearance('live').core);assert.ok(appearance('live').core>appearance('recent').core);assert.ok(appearance('breaking').halo<=22,'Urgent halo fits within the 44 px hit target');assert.equal(appearance('breaking').symbol,'!');assert.equal(appearance('recent').symbol,'');
- }finally{dom.window.close();}
+test('one interactive globe precedes the news, with a quick view and an optional full country sheet',async()=>{
+ const source=await fs.readFile(new URL('../template.html',import.meta.url),'utf8')
+ const {landing:home}=landing('fr',{path:'/'})
+ const dom=new JSDOM(source.replace('{{landing}}',home)),doc=dom.window.document
+ try{
+  assert.equal(doc.querySelectorAll('.earth').length,1)
+  assert.ok(doc.querySelector('.atlas #map-area .earth-surface'))
+  assert.ok(doc.querySelector('.atlas .atlas-pop[hidden] [data-point-details]'))
+  assert.equal(doc.querySelector('#map,#mapwrap,.world-map-card,[data-to-map]'),null)
+  assert.equal(doc.querySelector('main').firstElementChild.id,'map-news-carousel')
+  assert.equal(doc.querySelector('#panel').closest('dialog').id,'country-dialog')
+ }finally{dom.window.close()}
 });
 
 test('Enter in country search does not activate the newly focused dialog close button',async()=>{
- const source=await fs.readFile(new URL('../template.html',import.meta.url),'utf8'),start=source.indexOf('$("#q").addEventListener("keydown"'),end=source.indexOf('$("#riskdate")',start),dom=new JSDOM('<input id="q" value="France">');let selected=0;
- try{new Function('$','norm','C','select',source.slice(start,end))(s=>dom.window.document.querySelector(s),s=>s.toLowerCase(),[{fr:'France',en:'France'}],()=>selected++);const e=new dom.window.KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true});dom.window.document.querySelector('input').dispatchEvent(e);assert.equal(selected,1);assert.equal(e.defaultPrevented,true,'Prevent implicit Enter activation after focus moves into the country dialog');}finally{dom.window.close();}
+ const {search}=await import('../../../src/search.mjs');
+ const dom=new JSDOM('<form class="atlas-search"><input id="q" value="France"><div id="countries" hidden></div></form>');
+ const {document,KeyboardEvent}=dom.window;
+ const countries=[{fr:'France',en:'France',a3:'FRA',a2:'FR',cap:'Paris'},{fr:'Italie',en:'Italy',a3:'ITA',a2:'IT',cap:'Rome'}];
+ const selected=[];
+ try{
+   search({countries,openCountry:c=>selected.push(c.a3)},document);
+   const input=document.querySelector('#q');
+   const key=key=>{
+     const event=new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true});
+     input.dispatchEvent(event);
+     return event;
+   };
+   const e=key('Enter');
+   assert.deepEqual(selected,['FRA']);
+   assert.equal(e.defaultPrevented,true,'Prevent implicit Enter activation after focus moves into the country dialog');
+   assert.ok(document.querySelector('#countries').hidden);
+   input.value='Rome';
+   key('ArrowDown');key('Enter');
+   assert.deepEqual(selected,['FRA','ITA']);
+   input.value='zzz';
+   key('Enter');
+   assert.equal(selected.length,2);
+   key('Escape');
+   assert.ok(document.querySelector('#countries').hidden);
+ }finally{dom.window.close();}
 });

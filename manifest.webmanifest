@@ -1,11 +1,11 @@
 {
-  "name": "InfoVisa.lu — Schengen visa guide",
-  "short_name": "InfoVisa.lu",
+  "name": "InfoVisa — Le monde en direct",
+  "short_name": "InfoVisa",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#003399",
-  "lang": "en",
+  "background_color": "#07090c",
+  "theme_color": "#07090c",
+  "lang": "fr",
   "icons": [
     { "src": "/assets/favicon.svg", "type": "image/svg+xml", "sizes": "any" }
   ]

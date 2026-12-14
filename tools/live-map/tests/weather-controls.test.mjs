@@ -6,7 +6,7 @@ import {mountWeather} from '../design/weather.js';
 for(const reducedMotion of [false,true])test(`weather playback, scalar layers and radiation panel work with reduced motion ${reducedMotion}`,async()=>{
  const weatherStyles=await fs.readFile(new URL('../design/weather.css',import.meta.url),'utf8');
  const template=await fs.readFile(new URL('../template.html',import.meta.url),'utf8'),styles=[...template.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m=>m[1]).join('\n');
- const dom=new JSDOM(`<html lang="fr"><head><style>${styles}\n${weatherStyles}</style></head><body><svg id="map"><text class="wx">10°</text></svg><section id="weather-extra"></section></body></html>`,{pretendToBeVisual:true,url:'https://infovisa.test/'});
+ const dom=new JSDOM(`<html lang="fr"><head><style>${styles}\n${weatherStyles}</style></head><body><section id="weather-extra"></section></body></html>`,{pretendToBeVisual:true,url:'https://infovisa.test/'});
  for(const key of ['window','document','MutationObserver','AbortController','AbortSignal'])globalThis[key]=dom.window[key];
  globalThis.matchMedia=()=>({matches:reducedMotion});globalThis.devicePixelRatio=1;
  globalThis.ResizeObserver=class{constructor(cb){this.cb=cb;}observe(){this.cb();}disconnect(){}};
@@ -19,7 +19,7 @@ for(const reducedMotion of [false,true])test(`weather playback, scalar layers an
  const root=document.querySelector('#weather-extra'),api=await mountWeather(root);
  try{
   // Regression: the original .wx SVG rule inherited pointer-events:none into this panel.
-  assert.equal(dom.window.getComputedStyle(root.querySelector('[data-wx-layer]')).pointerEvents,'auto');assert.equal(dom.window.getComputedStyle(document.querySelector('#map .wx')).pointerEvents,'none');
+  assert.equal(dom.window.getComputedStyle(root.querySelector('[data-wx-layer]')).pointerEvents,'auto');
   for(const [layer,label] of [['gust','RAFALES À 10 M'],['temperature','TEMPÉRATURE'],['rain','PLUIE'],['cloud','NUAGES'],['pressure','PRESSION']]){root.querySelector(`[data-wx-layer="${layer}"]`).click();assert.equal(root.querySelector('.wx-map-metric').textContent,label);assert.equal(root.querySelector(`[data-wx-layer="${layer}"]`).getAttribute('aria-pressed'),'true');if(layer==='rain'){assert.equal(root.querySelector('.wx-wind').hidden,true,'Rain must not display wind vectors');assert.match(root.querySelector('.wx-map-readout').textContent,/Pluie 0,7 mm\/h/);}}
   const play=root.querySelector('.wx-play');play.click();assert.equal(play.getAttribute('aria-pressed'),'true');assert.match(root.querySelector('.wx-play-status').textContent,/Lecture en cours/);
   let previous=0;for(let n=0;n<14;n++){renderTick();const position=Number(root.querySelector('.wx-timeline input').value);assert.ok(position>=previous,'Playback must not reset at an hour boundary');previous=position;}assert.ok(previous>1,'Playback crosses into the next forecast hour');

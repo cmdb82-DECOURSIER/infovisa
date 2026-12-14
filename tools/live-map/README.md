@@ -1,36 +1,16 @@
-# Carte « InfoVisa Live »
+# Globe InfoVisa Live
 
-Pages générées, à ne pas éditer à la main :
-`/index.html` (FR), `/en/live/`, `/de/live/`, `/es/live/`, `/pt/live/`.
+La commande `npm run build` à la racine du projet génère puis compile les cinq pages Live dans `dist/`. Elle ne publie rien. La commande `npm run generate` régénère uniquement les pages et ressources locales.
 
-1. Dans un dossier de travail : `npm i d3 topojson-client world-atlas world-countries`
-2. Y copier `template.html`, `build.js` et `i18n.js`, puis `node build.js`
-3. Copier le contenu de `out/` à la racine du site (`out/index.html` → `/index.html`, `out/en/live/index.html` → `/en/live/index.html`, etc.)
+Modifier les textes et la structure dans `landing.cjs`, `template.html` et `i18n.js`. Les fichiers produits sont `/index.html` (FR), `/en/live/`, `/de/live/`, `/es/live/` et `/pt/live/`. Les interactions, la projection et le rendu du globe sont dans `src/` à la racine du projet.
 
-Tous les textes sont dans `i18n.js` (une entrée par langue). Les niveaux de risque (`L2`, `L3`, `L4`)
-et leurs motifs (`RTXT`) sont un instantané daté (`RISKDATE` dans `build.js`), à mettre à jour depuis
-les avis officiels avant chaque régénération. Séismes (USGS), événements naturels (NASA EONET),
-météo (Open-Meteo) et actualités (fonction `/api/news`, Google Actualités) sont chargés en direct.
-
-## Design InfoVisa (branche aperçu)
-Le modèle conserve les moteurs carte, Radio Browser, HLS et marchés existants, leurs clés de stockage, les URL et les balises SEO. L’habillage Nuit/Or est dans `design/theme.css`. Les vues météo, océan et les dossiers PAN officiels sont dans `design/` ; les dossiers PAN sont des archives datées, hors temps réel. Les ressources utilisent des chemins absolus compatibles avec les cinq routes Live.
-
-Reconstruction reproductible :
-```
-cd tools/live-map
-npm install
-node build.js
-node publish-generated.js
-```
-La dernière commande copie uniquement le contenu généré `out/` à la racine. Elle n’efface pas les guides ni la configuration du site. Les captures et validations de l’aperçu précèdent toute fusion dans main.
+Les avis de voyage de `build.js` restent un instantané daté. Les séismes USGS, les événements naturels NASA EONET, les prévisions MET Norway et les actualités proviennent des flux existants. Voir [le guide du globe](DESIGN.md) pour les interactions, les sources et les crédits cartographiques.
 
 ## Webcams des destinations
 
 `api/webcams.js` recherche les caméras Windy actives autour des coordonnées de la destination (rayon de 10, 25, 50 ou 100 km). Ajouter `WINDY_WEBCAMS_API_KEY` comme variable **Secret** du projet Vercel infovisa, pour Preview et Production. Ne jamais l’inclure dans les fichiers HTML/JS publics ni dans Git. Après ajout, un nouveau déploiement est nécessaire. Le fournisseur : https://api.windy.com/webcams/docs ; conditions et attribution : https://api.windy.com/webcams/terms .
 
 Les images restent à leur taille native et sont reliées à Windy. Les lecteurs distinguent vidéo live et timelapse et attendent le consentement médias Cookiebot. Les liens locaux du catalogue sont rapprochés géographiquement, y compris après une recherche de ville ; l’image NOAA de San Francisco ne remplace plus les webcams d’une autre destination. Une panne du fournisseur laisse les liens locaux et la carte Windy accessibles. Les URL d’images expirent ; cache serveur limité à 120 s et actualisation du panneau visible après quelques minutes.
-
-Les boutons météo utilisent une règle SVG scoped `#map .wx` : ne pas réintroduire `.wx { pointer-events:none }`, qui bloquait tout le nouveau panneau météo portant cette classe.
 
 Tests : `npm test` dans tools/live-map (API, interactions météo, recherche des caméras et consentement). Les dépendances de test restent locales ; le site déployé est statique avec les fonctions /api existantes et /api/webcams.
 

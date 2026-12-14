@@ -1,0 +1,9 @@
+<!doctype html>
+<link rel="icon" href="/assets/favicon.svg">
+<body style="background:#07090c;margin:0;display:grid;place-items:center"><canvas width="1700" height="1700" style="width:860px"></canvas>
+<script type="module">
+import {makeEarth} from '../src/earth.js'
+const canvas=document.querySelector('canvas'), draw=await makeEarth(canvas)
+draw(9*Math.PI/180,37*Math.PI/180,2.4,1430)
+window.poster=canvas.toDataURL('image/webp',.94)
+</script>

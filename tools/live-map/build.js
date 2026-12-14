@@ -231,6 +231,8 @@ for (const lang of LANGS) {
   const designTraffic={fr:"TRAFIC mondial",en:"World traffic",de:"Verkehr weltweit",es:"Tráfico mundial",pt:"Trânsito mundial"}[lang];
   const [designLight,designDarkMode]={fr:["Clair","Mode sombre"],en:["Light","Dark mode"],de:["Hell","Dunkler Modus"],es:["Claro","Modo oscuro"],pt:["Claro","Modo escuro"]}[lang];
   const html_tokens = {privacyPath:esc(privacyPages[lang].path),privacyLabel:esc(privacyPages[lang].label),designLight,designDarkMode,designTraffic,assetVersion,designCrypto,designStocks,designWebcams,designLocal,designHealth, designWeather,designMarine,designMedia,designUap,designClose, mk_tabWorld: esc(MKI[lang].tabWorld), mk_tabMkt: esc(MKI[lang].tabMkt), lang, hreflang, langnav, ld, seoBlock, h1: esc(I18N[lang].path === "/" ? "InfoVisa Live : le monde en direct" : {en:"InfoVisa Live: the world in real time",de:"InfoVisa Live: die Welt in Echtzeit",es:"InfoVisa Live: el mundo en directo",pt:"InfoVisa Live: o mundo em direto"}[lang]), lead: esc(K.lead) };
+  const opening = require("./landing.cjs")(lang,L);
+  html = html.replace("{{nav}}",opening.nav).replace("{{landing}}",opening.landing).replace("{{credits}}",opening.credits);
   html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => {
     if (k in html_tokens) return html_tokens[k];
     if (!(k in L)) throw new Error(`${lang}: missing key ${k}`);

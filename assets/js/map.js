@@ -221,7 +221,7 @@
       const actions = panel.querySelector('[data-panel-actions]');
       if (cat === 'visa-c' || cat === 'special') {
         actions.innerHTML = `
-          <a class="btn btn-primary" href="/fr/comment-postuler.html">Étapes de demande</a>
+          <a class="btn btn-primary" href="/fr/comment-faire-la-demande.html">Étapes de demande</a>
           <a class="btn btn-secondary" href="/fr/documents-requis.html">Documents requis</a>
           <a class="btn btn-ghost" href="/fr/refus-de-visa.html">En cas de refus</a>
         `;
@@ -246,4 +246,6 @@
     if (!el) return;
     window.__worldMap = new WorldMap(el);
   }
-  if (document.readyState === 'loadi
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();

@@ -7,26 +7,16 @@
 (function () {
   'use strict';
 
-  // === Mobile menu ===
-  const menuBtn = document.querySelector('.menu-btn');
-  const nav = document.querySelector('.nav');
-  if (menuBtn && nav) {
-    menuBtn.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  }
-
-  // === Footer year ===
-  const yEl = document.getElementById('year');
-  if (yEl) yEl.textContent = new Date().getFullYear();
+  // Shared navigation, languages, theme and footer for both guide layouts.
+  import('./site.js');
 
   // === Cookie consent (RGPD-friendly placeholder) ===
   // Note: real AdSense compliance needs a CMP (e.g. Funding Choices). This is a basic banner.
   const COOKIE_KEY = 'infovisa_consent_v1';
   const banner = document.querySelector('.cookie-banner');
-  if (banner) {
-    const stored = localStorage.getItem(COOKIE_KEY);
+  if (banner && !window.Cookiebot) {
+    let stored;
+    try { stored = localStorage.getItem(COOKIE_KEY); } catch { /* Private browsing. */ }
     if (!stored) {
       // Slight delay so it doesn't block first paint
       setTimeout(() => banner.classList.add('show'), 600);
@@ -34,7 +24,7 @@
     const acceptBtn = banner.querySelector('[data-cookie="accept"]');
     const rejectBtn = banner.querySelector('[data-cookie="reject"]');
     if (acceptBtn) acceptBtn.addEventListener('click', () => {
-      localStorage.setItem(COOKIE_KEY, 'accept');
+      try { localStorage.setItem(COOKIE_KEY, 'accept'); } catch { /* Private browsing. */ }
       banner.classList.remove('show');
       // Trigger AdSense personalization (placeholder)
       if (window.adsbygoogle && Array.isArray(window.adsbygoogle)) {
@@ -42,7 +32,7 @@
       }
     });
     if (rejectBtn) rejectBtn.addEventListener('click', () => {
-      localStorage.setItem(COOKIE_KEY, 'reject');
+      try { localStorage.setItem(COOKIE_KEY, 'reject'); } catch { /* Private browsing. */ }
       banner.classList.remove('show');
       // Tell AdSense to serve non-personalized ads
       if (window.adsbygoogle && Array.isArray(window.adsbygoogle)) {
@@ -89,16 +79,26 @@
       }
     }
     [ageSel, typeSel, provSel, insSel].forEach(el => el && el.addEventListener('change', compute));
-    compute('change', compute));
     compute();
   }
 
   // === FAQ search ===
-  const faqSearch = document.querySelector('[data-faq-search]');
+  let faqSearch = document.querySelector('[data-faq-search]');
+  if (!faqSearch && document.querySelector('main > .faq-item')) {
+    faqSearch = document.createElement('input');
+    faqSearch.type = 'search';
+    faqSearch.className = 'faq-search';
+    faqSearch.placeholder = ({
+      fr: 'Rechercher dans les questions', de: 'Fragen durchsuchen',
+      es: 'Buscar en las preguntas', pt: 'Pesquisar nas perguntas'
+    })[document.documentElement.lang] || 'Search frequently asked questions';
+    faqSearch.setAttribute('aria-label', faqSearch.placeholder);
+    document.querySelector('main > .faq-item').before(faqSearch);
+  }
   if (faqSearch) {
     faqSearch.addEventListener('input', (e) => {
       const q = e.target.value.toLowerCase().trim();
-      document.querySelectorAll('.faq details').forEach(d => {
+      document.querySelectorAll('.faq-item, .faq details').forEach(d => {
         const txt = d.textContent.toLowerCase();
         d.style.display = (!q || txt.includes(q)) ? '' : 'none';
       });

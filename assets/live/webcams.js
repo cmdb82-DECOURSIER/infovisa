@@ -1,5 +1,5 @@
-import {mountPublicCameras} from './public-cameras.js?v=ccf195ad2346';
-import {isLuxembourgPlace} from './lux-live.js?v=ccf195ad2346';
+import {mountPublicCameras} from './public-cameras.js?v=05d4071a69d4';
+import {isLuxembourgPlace} from './lux-live.js?v=05d4071a69d4';
 /* Nearby webcams: licensed Windy players plus geographically matched source links. */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rows={

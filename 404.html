@@ -1,27 +1,38 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>404 — Not Found | InfoVisa.lu</title>
-<meta name="description" content="The page you are looking for could not be found.">
-<link rel="stylesheet" href="/assets/css/styles.css">
+<title>404 — Page introuvable | InfoVisa.lu</title>
+<meta name="description" content="Retrouvez les actualités, la météo et les cartes sur InfoVisa.">
+<link rel="icon" href="/assets/favicon.svg">
+<style>
+@font-face{font-family:Archivo;src:url('/assets/fonts/archivo-latin.woff2');font-weight:100 900;font-display:swap}
+body{margin:0;background:#07090c;color:#f7f6f3;font:16px/1.5 Archivo,sans-serif}
+main{box-sizing:border-box;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:8vw;position:relative;overflow:clip;isolation:isolate}
+main::before{content:'';position:absolute;inset:0;z-index:-1;background:url('/assets/textures/earth.webp') right -18vw center/80vw auto no-repeat;opacity:.67;mask-image:linear-gradient(90deg,transparent 30%,#000 85%)}
+a{text-decoration:none;display:inline-flex;align-items:center;color:inherit;gap:12px}
+a:hover,a:focus-visible,span{color:#ff9957}
+.logo{font-size:30px;font-weight:650;letter-spacing:-.04em}
+h1{font-size:clamp(54px,7vw,125px);line-height:.98;font-weight:500;letter-spacing:-.045em;margin:.65em 0 .45em}
+nav{display:flex;flex-wrap:wrap;gap:10px 24px;padding-top:20px}
+nav a{border-bottom:1px solid #ffffff50;padding-block:8px}
+</style>
 <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="ab3c5cb8-e765-471e-9a39-bb8651feca3e" data-blockingmode="auto" type="text/javascript"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5985516088824403" crossorigin="anonymous"></script>
 <meta name="robots" content="noindex,follow">
 </head>
 <body>
-<main class="container" style="padding:80px 16px; text-align:center;">
-  <div style="font-size:64px;">🛂</div>
-  <h1>404 — Page not found</h1>
-  <p class="muted">The page you are looking for might have moved or no longer exists.</p>
-  <p>
-    <a class="btn btn-primary" href="/en/">English</a>
-    <a class="btn btn-secondary" href="/fr/">Français</a>
-    <a class="btn btn-secondary" href="/de/">Deutsch</a>
-    <a class="btn btn-secondary" href="/es/">Español</a>
-    <a class="btn btn-secondary" href="/pt/">Português</a>
-  </p>
+<main>
+  <a href="/" class="logo"><img src="/assets/favicon.svg" alt="" width="36" height="36">InfoVisa</a>
+  <h1><span>404</span><br>Page introuvable.</h1>
+  <nav aria-label="Retour à l’accueil">
+    <a href="/">Accueil</a>
+    <a href="/en/live/" lang="en">English</a>
+    <a href="/de/live/" lang="de">Deutsch</a>
+    <a href="/es/live/" lang="es">Español</a>
+    <a href="/pt/live/" lang="pt">Português</a>
+  </nav>
 </main>
 </body>
 </html>

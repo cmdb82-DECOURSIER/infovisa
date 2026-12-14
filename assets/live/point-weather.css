@@ -1,0 +1,15 @@
+.point-forecast,.point-attribution{width:100%;font-variant-numeric:tabular-nums}
+.point-summary,.point-attribution{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+.point-summary{margin:9px 0}
+.point-summary strong{font:550 32px/1 var(--sans);letter-spacing:-.04em;color:var(--gold);white-space:nowrap}
+.point-summary small{font-size:17px;letter-spacing:-.01em}
+.point-direction{text-align:right;font-size:12px;color:var(--mut)}
+.point-direction b{display:block;color:var(--ink);font-size:14px;font-weight:550}
+.point-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px;margin:9px 0}
+.point-metrics dt,.point-hours time{font-size:12px;color:var(--mut)}
+.point-metrics dd{margin:0;font-size:15px;font-weight:520}
+.point-hours{border-block:1px solid var(--line);display:flex;gap:2px;justify-content:space-between;margin:9px 0 7px;padding:8px 0}
+.point-hours b{display:block;font-size:12px;font-weight:560}
+.point-attribution{color:var(--mut);font-size:12px}
+.point-attribution a{font-size:inherit}
+.point-depth{color:var(--gold);margin-block:5px;font-weight:520}
